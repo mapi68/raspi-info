@@ -128,10 +128,14 @@ if command -v vcgencmd &> /dev/null && [ $(id -u) -eq 0 ]; then
 
 	if [ "$THROTTLE_CODE" != "0x0" ]; then
 		echo -e '\e[33m'"Throttling detected: $THROTTLED"'\e[0m'
-		[ $((0x$THROTTLE_CODE & 0x1)) -ne 0 ] && echo -e '\e[33m'" - Under-voltage detected"'\e[0m'
-		[ $((0x$THROTTLE_CODE & 0x2)) -ne 0 ] && echo -e '\e[33m'" - ARM frequency capped"'\e[0m'
-		[ $((0x$THROTTLE_CODE & 0x4)) -ne 0 ] && echo -e '\e[33m'" - Currently throttled"'\e[0m'
-		[ $((0x$THROTTLE_CODE & 0x8)) -ne 0 ] && echo -e '\e[33m'" - Soft temperature limit active"'\e[0m'
+		[ $(($THROTTLE_CODE & 0x1)) -ne 0 ] && echo -e '\e[33m'" - Under-voltage detected"'\e[0m'
+		[ $(($THROTTLE_CODE & 0x2)) -ne 0 ] && echo -e '\e[33m'" - ARM frequency capped"'\e[0m'
+		[ $(($THROTTLE_CODE & 0x4)) -ne 0 ] && echo -e '\e[33m'" - Currently throttled"'\e[0m'
+		[ $(($THROTTLE_CODE & 0x8)) -ne 0 ] && echo -e '\e[33m'" - Soft temperature limit active"'\e[0m'
+		[ $(($THROTTLE_CODE & 0x10000)) -ne 0 ] && echo -e '\e[33m'" - Under-voltage has occurred"'\e[0m'
+		[ $(($THROTTLE_CODE & 0x20000)) -ne 0 ] && echo -e '\e[33m'" - ARM frequency capping has occurred"'\e[0m'
+		[ $(($THROTTLE_CODE & 0x40000)) -ne 0 ] && echo -e '\e[33m'" - Throttling has occurred"'\e[0m'
+		[ $(($THROTTLE_CODE & 0x80000)) -ne 0 ] && echo -e '\e[33m'" - Soft temperature limit has occurred"'\e[0m'
 	fi
 fi
 
